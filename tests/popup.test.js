@@ -27,6 +27,27 @@ test('opens in Chinese for a Chinese browser, including charts, dates and access
   assert.match(document.getElementById('papers').textContent, /Deep residual learning for image recognition/);
 });
 
+test('header icons open the project site and repository with localized accessible names', async () => {
+  const { document } = await loadPopup();
+  const header = document.querySelectorAll('[class]').find(el => el.className === 'header-actions');
+  const links = header.children.filter(el => el.tagName === 'a' && el.getAttribute('href').startsWith('https://'));
+  assert.deepEqual(links.map(el => el.getAttribute('href')), [
+    'https://jianchengpan.space/citation-tracker/', 'https://github.com/jaychempan/citation-tracker'
+  ]);
+  for (const link of links) {
+    assert.equal(link.textContent.trim(), '');
+    assert.equal(link.getAttribute('target'), '_blank');
+    assert.equal(link.getAttribute('rel'), 'noopener');
+  }
+  for (const attribute of ['title', 'aria-label']) {
+    assert.deepEqual(links.map(el => el.getAttribute(attribute)), ['Project homepage', 'GitHub repository']);
+  }
+  await switchLanguage(document);
+  for (const attribute of ['title', 'aria-label']) {
+    assert.deepEqual(links.map(el => el.getAttribute(attribute)), ['项目首页', 'GitHub']);
+  }
+});
+
 test('a single profile shows its own change without repeating the same net change', async () => {
   const { document } = await loadPopup({ mode: 'one' });
   assert.equal(document.getElementById('netChange').hidden, true);

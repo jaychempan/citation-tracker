@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.2 — 2026-12-30
+
+- Move the project homepage and GitHub repository links from General settings to the top right of the popup and full tab.
+
 ## 1.9.1 — 2026-12-30
 
 - Save profile portraits directly in extension storage, including after an in-place update with the older worker still running. Coordinate edits across windows and profile removals.

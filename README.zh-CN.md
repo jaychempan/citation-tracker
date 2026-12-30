@@ -8,7 +8,7 @@
 
 追踪自己和其他学者的 Google Scholar 公开主页，查看每篇论文的被引变化。
 
-[下载 v1.9.1 安装包](website/downloads/citation-tracker-1.9.1.zip) · [校验文件](website/downloads/citation-tracker-1.9.1.zip.sha256) · [项目官网](https://jianchengpan.space/citation-tracker/) · [English](README.md)
+[下载 v1.9.2 安装包](website/downloads/citation-tracker-1.9.2.zip) · [校验文件](website/downloads/citation-tracker-1.9.2.zip.sha256) · [项目官网](https://jianchengpan.space/citation-tracker/) · [English](README.md)
 
 <img src="website/screenshots/workspace-zh.png" width="960" alt="全页视图，左侧是学者和最近的被引增长，右侧是年度趋势和影响力指标">
 
@@ -43,7 +43,7 @@
 
 弹窗默认使用 368 × 480 的紧凑布局，底部切换概览、分析、论文和动态。点开学者可查看指标和常用入口。右上角的展开图标会在新标签页中保留当前筛选条件。
 
-点右上角的齿轮打开设置。
+右上角的小房子打开项目首页，`</>` 打开 GitHub 仓库。点齿轮打开设置。
 
 - **外观**里可以预览跟随系统、浅色和深色，切换靛蓝、海蓝、松绿、紫罗兰、莓红和石墨，选择紧凑或宽松布局，也可以隐藏头像。恢复默认外观只影响这一页。
 - **学者**里可以批量添加、搜索已关注的学者、更换自己的主页，保存前可撤销移除。

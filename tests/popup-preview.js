@@ -443,7 +443,13 @@ if (demoMode) {
         box-shadow: 0 0 0 1px var(--line), 0 14px 42px -10px rgb(16 24 53 / 17%);
       }
     }
-    @media (max-width: 450px) { .app-bar .own-badge { font-size: 10px; padding: 1px 3px; } }
+    @container header (max-width: 450px) {
+      .app-bar .own-badge { font-size: 10px; padding: 1px 3px; }
+      .app-bar:has(.own-badge):has(#jumpTop:not([hidden])) .logo { display: none; }
+    }
+    @container header (max-width: 340px) {
+      .app-bar:has(.own-badge) .logo { display: none; }
+    }
     main, .wide .overview, .wide .dashboard > .view-panel { overscroll-behavior: auto; }
   `;
   document.head.append(style);

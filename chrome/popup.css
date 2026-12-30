@@ -121,18 +121,17 @@ button.secondary, .toggle-filter {
   outline-offset: 2px;
 }
 .ui-icon { display: block; width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.text-action .ui-icon, .footer-links .ui-icon { width: 15px; height: 15px; }
+.text-action .ui-icon { width: 15px; height: 15px; }
 .gain { color: var(--gain); }
 .loss, #status.error, .form-error { color: var(--loss); }
 /* The popup is a short reader with navigation pinned to its lower edge.
    The full tab uses the same controls at the top of the reading column. */
 .app-header, .app-footer { flex: none; background: var(--surface); }
-.app-header { border-bottom: 1px solid var(--soft-rule); }
+.app-header { container: header / inline-size; border-bottom: 1px solid var(--soft-rule); }
 .app-bar, .footer-bar { display: flex; align-items: center; gap: 7px; padding: 0 var(--gutter); }
 .app-bar { min-height: 44px; }
 .logo { flex-shrink: 0; color: var(--accent); }
-.header-actions, .footer-links { display: flex; gap: 3px; align-items: center; }
-.header-actions { margin-left: auto; margin-right: -5px; }
+.header-actions { display: flex; align-items: center; gap: 3px; margin-left: auto; margin-right: -5px; }
 #refreshButton { width: auto; min-width: 30px; padding-inline: 6px; gap: 6px; }
 #syncTime { font-size: var(--caption); font-weight: 450; }
 #syncTime:empty { display: none; }
@@ -745,9 +744,7 @@ body:not(.wide) .radar-label { font-size: 14px; }
 .preference-row:has(select) { grid-template-columns: minmax(0, 1fr) min(165px, 55%); column-gap: 7px; cursor: pointer; }
 #generalPanel .preference-row:first-child { border: none; }
 .preference-row select { width: 100%; padding-inline: 9px; }
-.preference-end, .sync-dates { display: flex; align-items: center; gap: 8px; padding-block: 13px; font-size: var(--caption); color: var(--muted); border-top: 1px solid var(--soft-rule); }
-.preference-end { justify-content: space-between; }
-.sync-dates { display: grid; gap: 3px; }
+.sync-dates { display: grid; gap: 3px; padding-block: 13px; font-size: var(--caption); color: var(--muted); border-top: 1px solid var(--soft-rule); }
 #summary.failed { color: var(--loss); }
 /* Keep the recovery link available from every view without replacing cached data. */
 #accessNotice { background: var(--hover); flex: none; }
@@ -765,9 +762,6 @@ body:not(.wide) .radar-label { font-size: 14px; }
 }
 #resetAppearance { min-height: 30px; }
 #resetAppearance:disabled { color: var(--muted); opacity: 1; }
-.footer-links { gap: 18px; }
-.footer-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); text-decoration: none; }
-.footer-links a:hover { color: var(--accent); }
 #showAvatars { appearance: none; width: 35px; height: 21px; padding: 2px; border: 0; border-radius: 12px; margin: 0; background: var(--muted); cursor: pointer; }
 #showAvatars::after { content: ""; display: block; width: 17px; height: 17px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; }
 #showAvatars:checked { background: var(--solid); }
@@ -1143,8 +1137,15 @@ body.workspace { width: 100%; height: 100dvh; }
   .wide .annual-readout, .wide .annual-chart { margin-top: 2px; }
   .wide .recent-activity { padding-bottom: 2px; }
 }
-@media (max-width: 410px) {
+@container header (max-width: 410px) {
   .header-actions { gap: 1px; }
+  #jumpTop:not([hidden]) ~ #refreshButton #syncTime { display: none; }
+}
+@container header (width < 368px) {
+  #syncTime { display: none; }
+  .header-actions .icon-button { width: 26px; }
+}
+@media (max-width: 410px) {
   .filters select { padding-inline: 5px; }
   .toggle-filter { padding-inline: 6px; }
   .activity-filters:has(#clearActivity:not([hidden])) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto auto; }
@@ -1171,7 +1172,7 @@ body.workspace { width: 100%; height: 100dvh; }
 }
 @media (max-width: 355px) {
   body { --gutter: 11px; }
-  .view-tab svg, #syncTime { display: none; }
+  .view-tab svg { display: none; }
   .view-tab { gap: 3px; }
   .app-bar { gap: 5px; }
   h1 { font-size: 14px; }
@@ -1198,7 +1199,6 @@ body.workspace { width: 100%; height: 100dvh; }
 }
 @media (max-height: 410px) {
   .preferences { padding-block: 2px; }
-  .preference-end { padding-block: 5px; }
   .mode-picker { padding-block: 8px; }
   .mode-preview { height: 47px; }
 }

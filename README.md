@@ -8,7 +8,7 @@
 
 Follow public Google Scholar profiles in Chrome and see exactly which papers gained citations.
 
-[Download v1.9.1](website/downloads/citation-tracker-1.9.1.zip) · [SHA-256](website/downloads/citation-tracker-1.9.1.zip.sha256) · [Website](https://jianchengpan.space/citation-tracker/) · [简体中文](README.zh-CN.md)
+[Download v1.9.2](website/downloads/citation-tracker-1.9.2.zip) · [SHA-256](website/downloads/citation-tracker-1.9.2.zip.sha256) · [Website](https://jianchengpan.space/citation-tracker/) · [简体中文](README.zh-CN.md)
 
 <img src="website/screenshots/workspace-en.png" width="960" alt="Full tab with profiles and recent gains alongside annual citations and impact metrics">
 
@@ -43,7 +43,7 @@ After marking updates as read or removing a star, choose **Undo** in the message
 
 The compact popup measures 368 × 480. Use the bottom bar for Overview, Insights, Papers and Activity. Expand a profile for metrics and shortcuts, or open the full tab from the header to keep your current filters in a wider view.
 
-Open **Settings** with the gear in the top right.
+In the top right, the house opens the project homepage, `</>` opens the GitHub repository, and the gear opens **Settings**.
 
 - **Appearance** previews System, Light and Dark. Choose Indigo, Ocean, Forest, Violet, Berry or Graphite, switch between Compact and Roomy layouts, and show or hide photos. Reset affects only appearance. Fresh installations use Indigo and follow the system. Upgrades keep the selected color.
 - **Profiles** accepts multiple links at once. Search tracked profiles, change your main profile or undo pending removals before saving.
