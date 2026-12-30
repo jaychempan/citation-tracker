@@ -27,7 +27,7 @@ test('detects Chinese browser locales and falls back to English for other langua
 test('all popup translation keys and manifest locale references have both translations', () => {
   const { messages } = loadI18n();
   const popupHtml = fs.readFileSync(path.join(__dirname, '..', 'chrome', 'popup.html'), 'utf8');
-  const popupJs = fs.readFileSync(path.join(__dirname, '..', 'chrome', 'popup.js'), 'utf8');
+  const popupJs = ['popup.js', 'portrait.js', 'comparison.js'].map(file => fs.readFileSync(path.join(__dirname, '..', 'chrome', file), 'utf8')).join('\n');
   const keys = [
     ...Array.from(popupHtml.matchAll(/data-i18n(?:-[\w-]+)?="([^"]+)"/g), match => match[1]),
     ...Array.from(popupJs.matchAll(/\bt\('([^']+)'/g), match => match[1])

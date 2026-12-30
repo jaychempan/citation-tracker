@@ -2,3 +2,8 @@
 /marketing
 /output
 *.zip
+!website/downloads/citation-tracker-1.6.0.zip
+!website/downloads/citation-tracker-1.7.0.zip
+!website/downloads/citation-tracker-1.8.0.zip
+!website/downloads/citation-tracker-1.9.0.zip
+!website/downloads/citation-tracker-1.9.1.zip

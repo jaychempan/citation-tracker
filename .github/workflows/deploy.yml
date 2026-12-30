@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['website/**']
+    paths: ['website/**', 'tests/popup-preview.js', 'scripts/prepare-site.py', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,9 +23,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/prepare-site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: website
+          path: output/site
       - id: deployment
         uses: actions/deploy-pages@v4

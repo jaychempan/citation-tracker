@@ -96,6 +96,7 @@ async function loadPopup({ browserLanguage = 'en-US', storage = {}, mode = '', s
   }
   const context = vm.createContext({
     document, URL, URLSearchParams, Intl, Date: PopupDate,
+    setTimeout: (...args) => setTimeout(...args).unref(), clearTimeout,
     navigator: { language: browserLanguage },
     location: { search: `?mode=${mode}` },
     localStorage: { getItem() { return null; } },
@@ -128,7 +129,10 @@ async function loadPopup({ browserLanguage = 'en-US', storage = {}, mode = '', s
     }
   };
   runFile('chrome/i18n.js');
+  runFile('chrome/scholar-config.js');
   runFile('chrome/paper-utils.js');
+  runFile('chrome/portrait.js');
+  runFile('chrome/comparison.js');
   runFile('chrome/popup.js');
   await document.ready();
   return { document, context, state, storage, messages };

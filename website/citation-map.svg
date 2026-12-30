@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 790" fill="none">
+  <defs>
+    <g id="paper"><circle r="7.5" fill="#edf2ff" stroke="#7791db" stroke-width="1.5"/><circle r="2.4" fill="#4b65bd"/></g>
+    <g id="citation"><circle r="10" fill="#ffedce" stroke="#d3a061" stroke-width="1.5"/><circle r="3.3" fill="#d48f3b"/></g>
+  </defs>
+  <g stroke="#91a7e2" stroke-width="1.2" opacity=".65">
+    <path d="M30 572C164 562 163 192 412 152S756 173 902 4"/>
+    <path d="M30 572C197 563 161 281 422 240S743 300 842 110Q868 63 920 38"/>
+    <path d="M97 641C290 587 198 353 422 310S648 377 776 224Q819 169 920 168"/>
+    <path d="M97 641C261 638 283 477 540 475S689 585 795 452Q856 371 920 390"/>
+    <path d="M202 762C393 512 574 741 713 560S840 293 920 291"/>
+    <path d="M321 790C400 660 629 708 738 611S804 481 920 529"/>
+    <path d="M92 114C270 114 153 472 437 475S759 397 822 582Q844 651 918 697"/>
+    <path d="M187 10C187 102 314 95 337 213S438 579 631 597Q762 613 785 759"/>
+    <path d="M63 288Q211 302 224 416T389 604Q478 632 572 775"/>
+    <path d="M635 29Q713 55 755 132T874 239Q913 254 917 313"/>
+    <path d="M198 761Q288 618 504 572T764 651Q778 691 864 741"/>
+  </g>
+  <use href="#paper" x="30" y="572"/><use href="#paper" x="97" y="641"/>
+  <use href="#paper" x="63" y="288"/><use href="#paper" x="92" y="114"/>
+  <use href="#paper" x="187" y="10"/><use href="#paper" x="224" y="416"/>
+  <use href="#paper" x="842" y="110"/><use href="#paper" x="776" y="224"/>
+  <use href="#paper" x="795" y="452"/><use href="#citation" x="822" y="582"/>
+  <use href="#paper" x="785" y="759"/><use href="#paper" x="738" y="611"/>
+  <use href="#citation" x="755" y="132"/><use href="#paper" x="874" y="239"/>
+  <use href="#citation" x="337" y="213"/><use href="#paper" x="202" y="762"/>
+  <use href="#paper" x="572" y="775"/><use href="#paper" x="764" y="651"/>
+</svg>

@@ -4,41 +4,42 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fd">
+  <script src="appearance.js?v=1.9.1"></script>
+  <noscript><style>.nav-toggle,.lang-toggle{display:none}</style></noscript>
   <title>隐私政策 - Citation Tracker</title>
-  <link rel="stylesheet" href="style.css?v=1.5.0">
+  <link rel="stylesheet" href="style.css?v=1.9.1">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
 <body>
   <nav>
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <img src="logo.svg" alt="" width="28" height="28">
+        <img src="logo.svg" alt="" width="36" height="36">
         <span>Citation Tracker</span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="菜单" data-i18n-aria-label="menu_label" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()">
-        <span></span><span></span><span></span>
-      </button>
       <div class="nav-links" id="nav-links">
         <a href="index.html" data-i18n="nav_home">首页</a>
         <a href="https://github.com/jaychempan/citation-tracker" target="_blank" rel="noopener">GitHub</a>
-        <button class="lang-toggle" onclick="toggleLang()">EN</button>
       </div>
+      <button class="lang-toggle" type="button" aria-label="Switch to English" onclick="toggleLang()">EN</button>
+      <button class="nav-toggle" type="button" aria-label="菜单" data-i18n-aria-label="menu_label" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
-  <main>
+  <main class="wrap">
     <article class="policy">
       <h1 data-i18n="privacy_title">隐私政策</h1>
-      <p class="policy-updated" data-i18n="privacy_updated">最后更新：2026 年 10 月 1 日</p>
+      <p class="policy-updated" data-i18n="privacy_updated">最后更新于 2026 年 12 月 30 日</p>
 
       <section>
         <h2 data-i18n="privacy_intro_title">概述</h2>
-        <p data-i18n="privacy_intro_desc">Citation Tracker（"我们"）尊重您的隐私。本隐私政策说明我们在您使用 Chrome 扩展时收集、使用和保护哪些信息。</p>
+        <p data-i18n="privacy_intro_desc">本页说明 Citation Tracker 在获取公开被引数据、保存记录和导出文件时如何处理信息。</p>
       </section>
 
       <section>
         <h2 data-i18n="privacy_collect_title">我们收集的信息</h2>
-        <p data-i18n="privacy_collect_desc">Citation Tracker 不会收集个人信息或将其发送给我们。扩展所需数据仅保存在您的浏览器本地；Google Scholar 请求所使用的现有会话 Cookie 另见下方“第三方服务”。具体而言：</p>
+        <p data-i18n="privacy_collect_desc">Citation Tracker 无需注册。我们没有接收或保存学者资料的服务器。有关 Google Scholar 请求使用浏览器会话的说明，请参阅下方的「第三方服务」。</p>
         <ul>
           <li data-i18n="privacy_collect_1">我们不要求账户、电子邮件地址或其他联系信息</li>
           <li data-i18n="privacy_collect_2">我们不收集浏览历史或访问过的网页</li>
@@ -49,29 +50,29 @@
 
       <section>
         <h2 data-i18n="privacy_local_title">本地存储的数据</h2>
-        <p data-i18n="privacy_local_desc">扩展在您的浏览器本地存储以下数据，用于实现核心功能：</p>
+        <p data-i18n="privacy_local_desc">扩展使用 Chrome 的本地存储保存学者数据、同步状态和界面偏好。</p>
         <ul>
-          <li data-i18n="privacy_local_1"><strong>Google Scholar 主页信息</strong> - 您输入的用户 ID 与公开主页名称，用于获取和标识引用数据</li>
+          <li data-i18n="privacy_local_1"><strong>学者主页</strong>包括你输入的 ID、公开姓名和头像缩略图。自选图片只在本机保存裁切后的缩略图，不上传原图或缩略图。移除学者会同时清除其头像。</li>
           <li data-i18n="privacy_local_2"><strong>引用计数</strong> - 从 Google Scholar 获取的引用数量，用于显示徽章和趋势</li>
           <li data-i18n="privacy_local_3"><strong>上次刷新时间</strong> - 记录最后一次数据更新的时间</li>
           <li data-i18n="privacy_local_4"><strong>论文快照与增量历史</strong> - 公开论文的标题、作者、出处、年份与引用变化，用于识别新增引用</li>
-          <li data-i18n="privacy_local_5"><strong>界面偏好</strong> - 语言和主题选择，用于下次打开弹窗时恢复外观</li>
+          <li data-i18n="privacy_local_5"><strong>偏好与标记</strong>包括语言、主题、界面密度、头像显示、默认页面、同步频率、角标、论文收藏和动态已读状态。</li>
         </ul>
-        <p data-i18n="privacy_local_note">以上所有数据均保存在 Chrome 本地存储（chrome.storage.local）中，不会离开您的设备。您可以随时通过移除扩展来清除这些数据。</p>
+        <p data-i18n="privacy_local_note">打开整页视图时，扩展会通过浏览器的会话存储临时传递搜索词、筛选条件、展开状态和当前编辑的学者信息草稿，读取后清除。为避免短时间内重复请求，会话存储还会临时记录自动重试的时间。点击复制题录时，扩展会将该条题录写入剪贴板。点击导出时，浏览器会把筛选结果下载为 CSV。移除扩展会清除扩展存储，已下载的文件需要自行删除。</p>
       </section>
 
       <section>
         <h2 data-i18n="privacy_third_title">第三方服务</h2>
-        <p data-i18n="privacy_third_desc">扩展仅与 Google Scholar（scholar.google.com）通信，以获取公开可用的引用数据。浏览器可能随 Scholar 请求附带您已有的 Google 会话 Cookie，以便通过 Google 的访问验证；扩展不会读取、保存这些 Cookie，或将其发送给其他服务。我们不使用任何分析服务、广告网络或其他第三方 API。</p>
+        <p data-i18n="privacy_third_desc">扩展只向 scholar.google.com 请求公开学者资料和被引数据。浏览器可能随主页请求附带现有的 Google 会话 Cookie。扩展不会读取或保存 Cookie。头像请求不附带 Cookie，也不跟随跳转。扩展不使用分析服务、广告网络或其他第三方 API。</p>
       </section>
 
       <section>
         <h2 data-i18n="privacy_perm_title">所需权限</h2>
-        <p data-i18n="privacy_perm_desc">扩展请求的权限及其用途：</p>
+        <p data-i18n="privacy_perm_desc">以下功能用于获取和展示被引数据。</p>
         <ul>
-          <li data-i18n="privacy_perm_1"><strong>访问 scholar.google.com</strong> - 读取公开引用数据所必需</li>
-          <li data-i18n="privacy_perm_2"><strong>徽章（Badge）显示</strong> - 在工具栏图标上显示引用计数</li>
-          <li data-i18n="privacy_perm_3"><strong>后台刷新（Alarms）</strong> - 定期自动更新引用数据</li>
+          <li data-i18n="privacy_perm_1"><strong>访问 scholar.google.com</strong>用于获取公开主页、头像和被引数据。自动同步遇到访问验证时，扩展会在相应的 Scholar 主页加载后重试，不读取验证内容，也不保存标签页浏览记录。</li>
+          <li data-i18n="privacy_perm_2"><strong>浏览器存储（Storage）</strong>用于在当前浏览器中保存数据和偏好。</li>
+          <li data-i18n="privacy_perm_3"><strong>后台刷新（Alarms）</strong>按你设置的频率同步数据。选择「仅手动同步」可关闭定时更新和验证后的自动重试。</li>
         </ul>
       </section>
 
@@ -87,14 +88,14 @@
 
       <section>
         <h2 data-i18n="privacy_contact_title">联系我们</h2>
-        <p data-i18n="privacy_contact_desc">如果您对本隐私政策有任何疑问，请通过 GitHub 仓库提交 Issue：</p>
+        <p data-i18n="privacy_contact_desc">如有任何隐私问题，请在 GitHub 仓库提交 Issue。</p>
         <p><a href="https://github.com/jaychempan/citation-tracker/issues" target="_blank" rel="noopener">github.com/jaychempan/citation-tracker/issues</a></p>
       </section>
     </article>
   </main>
 
   <footer>
-    <div class="footer-inner">
+    <div class="footer-inner wrap">
       <span data-i18n="footer_copy">Citation Tracker © 2026</span>
       <div class="footer-links">
         <a href="privacy.html" data-i18n="footer_privacy">隐私政策</a>
@@ -103,6 +104,6 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=1.5.0"></script>
+  <script src="i18n.js?v=1.9.1"></script>
 </body>
 </html>

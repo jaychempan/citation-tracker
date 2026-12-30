@@ -13,7 +13,7 @@ if version != json.loads((ROOT / "package.json").read_text())["version"]:
 
 files = [EXTENSION / name for name in (
     "manifest.json", "background.js", "popup.html", "popup.css", "popup.js",
-    "i18n.js", "paper-utils.js",
+    "startup.js", "i18n.js", "scholar-config.js", "portrait.js", "comparison.js", "paper-utils.js",
 )]
 for directory in ("icons", "fonts", "_locales"):
     files.extend(path for path in (EXTENSION / directory).rglob("*")

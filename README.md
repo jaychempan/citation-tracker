@@ -1,137 +1,101 @@
 <div align="center">
 
-<img src="website/logo.svg" width="72" height="72" alt="Citation Tracker">
+<img src="website/logo.svg" width="68" height="68" alt="Citation Tracker">
 
 # Citation Tracker
 
-**Track citations. Discover impact.**
+**Which paper just got cited?**
 
-A privacy-friendly Chrome extension that monitors Google Scholar citation totals and shows exactly which papers gained citations.
+Follow public Google Scholar profiles in Chrome and see exactly which papers gained citations.
 
-[简体中文说明](README.zh-CN.md)
+[Download v1.9.1](website/downloads/citation-tracker-1.9.1.zip) · [SHA-256](website/downloads/citation-tracker-1.9.1.zip.sha256) · [Website](https://jianchengpan.space/citation-tracker/) · [简体中文](README.zh-CN.md)
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Available-blue?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/citation-tracker/fklkbgfognmpjiaflembdklibehgifkm)
-[![GitHub Pages](https://img.shields.io/badge/website-jaychempan.github.io-blue?logo=github&logoColor=white)](https://jaychempan.github.io/citation-tracker)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-
-<img src="website/screenshots/forest-en@2x.png" width="420" alt="Citation Tracker v1.5.0 Forest theme">
-
-[v1.5.0 package](https://jaychempan.github.io/citation-tracker/downloads/citation-tracker-1.5.0.zip) · [Changelog](CHANGELOG.md)
+<img src="website/screenshots/workspace-en.png" width="960" alt="Full tab with profiles and recent gains alongside annual citations and impact metrics">
 
 </div>
 
----
+## Get started
 
-## Features
+1. Unzip the package into a folder you can keep, or use the `chrome/` folder in this repository.
+2. Open `chrome://extensions` in Chrome. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
+3. Open Citation Tracker in the toolbar. Paste your public Scholar profile link or the ID after `user=`. Add other profiles if you like, separated by commas or new lines.
+4. Choose **Save and sync**. The first successful sync records a baseline. Subsequent checks compare known papers by ID and create activity when their citation counts rise.
 
-- **Article-Level Monitoring** - See which papers gained citations on each refresh
-- **Scholar-Style Paper Browser** - Browse cached papers with citation counts, local filtering, profile filters, sorting, incremental loading, and a direct Scholar online search
-- **Detailed Activity** - Review authors, publication, year, before-and-after counts, and Scholar links
-- **Annual Citation Trends** - Visualize public Scholar history; year-over-year change compares consecutive completed years, with the current year marked as year to date
-- **Impact Radar** - Compare normalized citation, index, reach, and momentum signals, with expandable explanations of paper reach and momentum
-- **Local History** - Keeps up to 200 recent citation events from the last 180 days
-- **Auto Refresh** - Citation totals and papers update every 30 minutes
-- **Multi Profile** - Track your own profile and watch others in one popup
-- **Offline Resilient** - Preserves previous snapshots when Google Scholar or the network fails
-- **English & Simplified Chinese** - Follows your browser language on first use; switch with the **中文 / EN** button and keep your preference locally
-- **Theme Choices** - Choose Forest or Graphite in the popup footer; both follow system light/dark appearance and save your selection locally
+**Updating an unpacked installation?** Replace the files in the same folder and choose **Reload** in `chrome://extensions`. Keep the same folder path and Chrome profile. Uninstalling first can erase the local history.
 
-Product names, standard metrics (`h-index` and `i10-index`), and original paper metadata keep their original wording in both languages.
+You can also install the [Chrome Web Store edition](https://chromewebstore.google.com/detail/citation-tracker/fklkbgfognmpjiaflembdklibehgifkm). Its version can differ from the repository package. A separately loaded unpacked copy has its own data.
 
-Paper reach is the cited share of synced papers. Momentum uses the latest two consecutive completed years; a year cached before it ended remains excluded from full-year comparisons until refreshed.
+## Explore your library
 
-The first successful refresh creates a paper baseline. Later refreshes compare each paper by its stable Google Scholar citation ID, so existing citations are not reported as new activity.
+| To find out | Where to look |
+| --- | --- |
+| What changed at the last check | Click a number in the overview for all tracked papers, papers with gains, or new citations. Use a profile's own counts to focus on that researcher. |
+| What you have missed | Open an unread update directly from **Overview**. Mark a single update, a paper or the matching selection as read. |
+| Which day saw the most gains | Select the last 7 or 30 days in **Activity**. Click a bar to filter by detection date. Use the star to focus on favorite papers. |
+| How a paper has changed | Choose **By paper** in **Activity** to rank papers by gains in the current selection. Expand a paper to see each change, star it or copy its reference. |
+| How to find and cite a paper | Press `/` and combine words from the title, authors, venue, year or profile. Browse matches with the up and down arrows. Escape returns to search. Use the copy icon for a plain-text reference using the supplied metadata. |
+| How this year compares | Hover over a bar in **Overview** to see the count, then select it to open that year in **Insights**. You can also use the arrow keys. Stripes mark incomplete years. Year-over-year change uses consecutive completed years. |
+| How two researchers compare | In **Insights**, select **Compare** and choose two profiles. Select a year or use the arrow keys for both counts. **Relative** scales each series to its own peak in the displayed period. An asterisk marks partial years and a dash marks missing counts. |
+| How to change a photo | Click a portrait in **Overview** or **Settings → Profiles**. Choose Scholar, initials or a local photo. Set a color and up to two characters, or leave the text blank for automatic initials. Drop or paste a JPG, PNG or WebP file up to 10 MB. Drag or use the arrow keys to position it, zoom, rotate and save. |
+| How to keep the results | Choose **Export CSV** in Papers or Activity. The download includes all matching rows, even those beyond the current page. **By paper** exports one row per paper. |
 
-## Install
+After marking updates as read or removing a star, choose **Undo** in the message within eight seconds. You can also press `⌘Z` or `Ctrl+Z` outside a text field. Hover over the message to pause its timer.
 
-### Chrome Web Store
+The compact popup measures 368 × 480. Use the bottom bar for Overview, Insights, Papers and Activity. Expand a profile for metrics and shortcuts, or open the full tab from the header to keep your current filters in a wider view.
 
-Install directly from the Chrome Web Store:
+Open **Settings** with the gear in the top right.
 
-<div align="center">
-  <a href="https://chromewebstore.google.com/detail/citation-tracker/fklkbgfognmpjiaflembdklibehgifkm" target="_blank" rel="noopener">
-    <img src="https://fonts.gstatic.com/s/i/productlogos/chrome_store/v7/192px.svg" alt="Chrome Web Store" width="56" height="56" />
-  </a>
-</div>
+- **Appearance** previews System, Light and Dark. Choose Indigo, Ocean, Forest, Violet, Berry or Graphite, switch between Compact and Roomy layouts, and show or hide photos. Reset affects only appearance. Fresh installations use Indigo and follow the system. Upgrades keep the selected color.
+- **Profiles** accepts multiple links at once. Search tracked profiles, change your main profile or undo pending removals before saving.
+- **General** sets the language, opening view, toolbar badge and sync interval. You can also see the next scheduled check here.
 
-### Developer Mode
+<p align="center">
+  <img src="website/screenshots/blue-en@2x.png" width="42%" alt="Indigo in light mode">
+  <img src="website/screenshots/violet-dark-en@2x.png" width="42%" alt="Violet in dark mode">
+</p>
 
-Download and unzip the [v1.5.0 package](https://jaychempan.github.io/citation-tracker/downloads/citation-tracker-1.5.0.zip), then load the extracted folder containing `manifest.json`. The Chrome Web Store currently lists v1.4.0; the new package needs a separate store submission and review.
+## Counts, coverage and privacy
 
-Alternatively, install from source:
+- Auto sync runs every 30 minutes by default. You can also choose every 1, 3 or 6 hours or switch to Manual only. After Chrome restarts, a single check catches up on missed intervals. The toolbar can show your own citation total, an unread count or no badge.
+- Net change across profiles also reflects decreases and changes in the publication list, so it can differ from the sum of positive gains on known papers. A shared paper is counted separately on each profile.
+- Each check reads up to 500 papers per profile. When a check or a later page fails, older snapshots remain available and incomplete coverage is flagged. Paper reach is the cited share of the synced list.
+- Activity retains up to 200 increases from the last 180 days. Timestamps record when the extension detected changes. Export periodically for longer records. CSV files are for analysis and cannot restore an installation.
+- Profiles, paper snapshots, favorites, activity and preferences stay in `chrome.storage.local`. Opening the full tab passes filters and any open profile draft temporarily through `chrome.storage.session`. Session storage also keeps a temporary timestamp to suppress duplicate retries after verification. Confirming removal clears the local data for that profile.
+- During sync the extension saves a 144×144 thumbnail of a matching public Scholar photo. It sends no cookies with photo requests and follows no redirects. The cache lasts 24 hours unless the photo version changes. A failed download keeps the previous photo. Initials stand in for missing photos.
+- A custom picture is stored only as a cropped WebP thumbnail up to 160×160 pixels on this device. No image is uploaded and the Scholar profile stays unchanged. Sync preserves your choice. Save Scholar or Initials to remove the custom picture. Demo portraits are fictional and reset on reload.
+- Refreshes contact `scholar.google.com` directly. Search runs locally until you choose to open an online Scholar search. Downloaded files can contain Scholar IDs and paper details.
 
-1. Clone this repo
-   ```bash
-   git clone https://github.com/jaychempan/citation-tracker.git
-   ```
-2. Open Chrome and go to `chrome://extensions`
-3. Enable **Developer mode** (top right toggle)
-4. Click **Load unpacked** and select the `chrome` directory
-5. Done - the Citation Tracker icon appears in your toolbar
+## When a check fails
 
-## Usage
+If you see **Unable to load saved data**, choose **Try again** to reread the local records without contacting Scholar. If the problem persists, reload the extension in `chrome://extensions`.
 
-1. Click the toolbar icon
-2. Enter your Google Scholar user ID
+If Google requests verification, choose **Verify** or **Open Scholar** and complete the check in a normal tab. With auto sync enabled, the extension retries when the affected profile loads, even after the popup closes. It does not read verification content or store tab history. In Manual only mode, refresh after verification.
 
-   > Find it from your profile URL:
-   > `scholar.google.com/citations?user=`**DhtAFkwAAAAJ**`&hl=en`
+If Scholar limits requests (HTTP 429), the extension keeps the last data and pauses for at least 30 minutes, or longer if requested by Scholar. The popup shows when the next automatic check is expected. If access still fails, check the network, profile ID and public visibility.
 
-3. Optionally add other Scholar IDs to track
-4. Click **Save** - the first refresh creates the article baseline
-5. Open **Papers** to browse cached publications and their citation counts
-6. Open **Activity** after a later refresh to see which papers gained citations
-7. Use **中文 / EN** in the popup header to switch the interface language
-8. Choose **Forest / Graphite** in the footer to change themes
+## Development
 
-All profile IDs, article snapshots, citation history, and language/theme preferences remain in `chrome.storage.local` on your device. To update an existing developer-mode installation, replace the files in its extension folder and click **Reload** at `chrome://extensions`.
+Use Node.js 22 or later and Python 3. The extension has no runtime package dependencies. After changing `chrome/`, rebuild the archive before testing. Release tests compare packaged files with their sources.
 
-## Troubleshooting
-
-If the first refresh says Google Scholar could not be checked:
-
-1. Use **Open Scholar profile** in the error panel.
-2. Confirm that `scholar.google.com` loads in Chrome and complete any Google verification page.
-3. Return to the extension and click refresh.
-
-The extension stops Scholar-to-Google verification redirects before they trigger a cross-origin error. After you complete verification in a normal tab, the next refresh reuses that browser session. It does not request access to `www.google.com`.
-
-The extension reports timeouts, HTTP 403/429 responses, verification redirects or pages, invalid profile IDs, and parsing failures separately. If the profile summary loads but expanded article pagination is blocked, citation totals and the visible article baseline are still preserved with a **Partial paper list** notice.
-
-## Project Structure
-
-```
-citation-tracker/
-├── chrome/              # Chrome extension
-│   ├── background.js    # Service worker
-│   ├── popup.html       # Popup UI
-│   ├── popup.js         # Popup logic
-│   ├── popup.css        # Popup styles
-│   ├── i18n.js          # English and Simplified Chinese UI messages
-│   ├── _locales/        # Localized Chrome extension metadata
-│   ├── manifest.json    # Extension manifest
-│   └── icons/           # Extension icons
-├── tests/               # Parser and citation-diff tests
-├── website/             # Landing page (GitHub Pages)
-│   ├── index.html
-│   ├── style.css
-│   ├── i18n.js
-│   ├── logo.svg
-│   ├── script.js        # Theme screenshot comparison
-│   ├── screenshots/     # Current English/Chinese theme previews
-│   └── downloads/       # Versioned extension archive
-├── scripts/             # Reproducible extension packaging
-├── CHANGELOG.md         # Release notes
-├── package.json         # Local test commands
-└── .github/workflows/   # CI/CD
-    ├── deploy.yml       # GitHub Pages auto-deploy
-    └── test.yml         # Extension tests and syntax checks
+```sh
+npm run package
+npm run check
+npm test
+npm run site
+python3 -m http.server 8871 --bind 127.0.0.1
 ```
 
-## Related
+Open the [local website](http://127.0.0.1:8871/output/site/) or preview the compact popup in `output/citation-tracker-popup.html` and the full tab in `output/citation-tracker-demo.html` offline. All previews use fictional data.
 
-- [CCF DDL Tracker](https://jianchengpan.space/ccf-ddl-tracker/) - Track CCF conference deadlines
+Optional browser checks use Playwright and a Chromium build supporting `Extensions.loadUnpacked`. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH` to override the module and executable paths. With the server running, use another terminal.
 
-## License
+```sh
+npm run test:browser -- --packaged
+npm run test:upgrade
+npm run test:site
+npm run screenshots
+```
 
-[MIT](LICENSE)
+The extension tests use disposable browser profiles and local Scholar fixtures to check automatic recovery and rate limits. The upgrade tests load v1.5.0, v1.6.0, v1.7.0, v1.8.0 and v1.9.0 separately, create data, then load the new package at the same path. The screenshot command refreshes bilingual previews for all six colors in `website/screenshots/`. Run `npm run site` again to include the new images.
+
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [CCF DDL Tracker](https://jianchengpan.space/ccf-ddl-tracker/)

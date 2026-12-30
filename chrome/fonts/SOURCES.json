@@ -1,6 +1,5 @@
 {
   "provider": "Google Fonts",
-  "downloaded": "2026-10-01",
   "fonts": [
     {
       "family": "Roboto",
@@ -9,16 +8,18 @@
       "weights": "400–700",
       "sourceUrl": "https://fonts.gstatic.com/l/font?kit=KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMW36eA1EfUf3ZescuDW22jij2v3YN80IY_EtG3_T0cMbdexkBC_e56ahd00LFSDbU6TZZqU5VTyqkz86-5ogPfK1oMXqDXcyWqi_cyvSjuYR_C4WPqHYWuyePYF3DTySX6UY8qQ-39ZYx-VBaNEJs2frnkgCDr6aRvZlbskAcABVHR8fD33w5-QwZp9LmR2vyfYQXVGv6oWtn98jCwUVLmEzFRAZvSqluRcaGOHJjMycZHHUYoCH0K4mhhRG7aRJ0pYQvUMlF0yKMlQrx2jhrVyk-&skey=a0a0114a1dcab3ac&v=v51",
       "sha256": "3dfa7a99e08d1d1ac99a3b971e0203eaf22f8c43d6a605485038f24372ec6f99",
-      "bytes": 26104
+      "bytes": 26104,
+      "downloaded": "2026-10-01"
     },
     {
       "family": "Noto Sans SC",
       "file": "noto-sans-sc-ui.woff2",
       "license": "NotoSansSC-OFL.txt",
       "weights": "400–700",
-      "sourceUrl": "https://fonts.gstatic.com/l/font?kit=k3kXo84MPvpLmixcA63oeALhLIiP-Q_MAKp5m5VlPQuD0HQ3RPetSL6Il8AO7E-1mOLxAtLUb_v2twNt4TKkY9m1Oqj7YibNDtc4VKNik6LmXXibJ2J9ZAry5FSl34ohBympgK9gXm2_hsUpuYwScNTdpWmUmQxmi5ZuXcwvQy-lcF3V4B97Jp_chCEGvwbfPzd-vzrOW0nKCv7s7xqhADCSufFT9JAqtZIN_16Mrf_olIIpAVKfUTlfyacvq8qvQa7rp1BmZLO3bcOe6B70xkzrghKCmrPW_IEMKN2o4RxYkYirH6_cmEwEHybMfxZYU_pJl6WlVzgAvbZ80q0P9nPIxU6Jd5l171lW-zjZPvLKxCJ6FLS1-tcsftysx8f8U1S1kC2eGj-aeg9J4HQcCLd60s6JYxe3gz3pfk5h3AqQC8lL626nCcKLZeTiujFZFTiJ2e4JZgM_UWX37rc1O5Gkoe6RDLbWhY_Drd0f2v3UTP09URLndExWBG0Pk9YhWGw1hZ8ywEWn1KYv072-G9S0h6ZR8UHDTKtvFH7BO0hxkZYzBXisCg3DjjI-qVorkKmP0xLpQo38xANf0TsP1bj6qdtmFGYQUuwD6FESo8Jmv773tpWcDTtJOJGfRrrBjAxWI8yyFXnhxuCMF_MGi8OEqHOC4UhwPZGN8PFOF7OZ0OlqUydcD7ax5R_5RhZDWQPByN6EVP6V2ZQvIexTcfdT6r6YjqlAlpF-yteHOAV1RZXlkLdD2yoKVoRU71A06iRbH7A5hQ_Q3vIyZbIkz0QBu1_thDiFXkRoJH7VzyCu2_C0qvxVQTlbgL_QKpatZKNHFtTguVg36KHfHDioExc25_HFwtDCn4Vdg_WNg5WgJySKlHVgFKkoO1IDF6pjLolBgP51RYo2fhzipfiUNXHdcyGOnXNb4m-3OH7I2FEUONqnBxQE_ac2ea1qrnXvCv2n8NC_mssS8qGKZ6bw7G-_LFogBB3Iczr3TdraHXD5dXOnmxbD5Mz9bNA7YA3505QAA5GnGDLeTnBFrmkTsfEzEuSdb3NvTtiHLh0JIX0kelZxnDNhExyp8fFif6m-PUIETQ-_c5n37N9hT4bWTCI1UvrRGUTTt-EBwziFK6esh65wm14dqy0iUSjOL6-7iZcE95NdkICTl9HsWqj6dKgZB732O50asGtxCZIjYlpdOXpjLfYpFWBNOZE&skey=cf0bb10b5602fdc3&v=v40",
-      "sha256": "7e9280701f60d69fc63badd753feb095386ce316594ad3b0164610f080b810c3",
-      "bytes": 83376
+      "sourceUrl": "https://fonts.gstatic.com/l/font?kit=k3kXo84MPvpLmixcA63oeALhLIiP-Q_MCaV5m5ZlPQ6E6HMwfPqqcLyPr8YJ1Em1mO_xAtvUb-b2ty1t4ROkY_m1Opz7YgnND_g4Vo9ikYPmX0ybJU19Zz7y5Vel3pAhBgSpgZ5gX2-_gdopv5wSdvzdo0OUnxFmiYduXtEvQT-lcm_U3T96GrDdvyIHhDjeBCB_hQvPYUXLMOPs6hChBzqSvPNT960qt7gN_VaMr-nolpQpDGSfXA9fxIMvpuGvTKnrqWNmaom3Ytee5DD0y1PrjzSCl5TW8a8MI_Go6h5YlIarGojcnWgEGTnMeAlYVMBJkIKlUBkAupV81IoP80fIwGOJcop16kZW4Q_ZIvvK2Dl6CIO158UsYdis2d_8R1y1hgWeDweaaDhJ8n8cGrV6_9qJTi63qC_pVUBh9zOQIMRLwHCnIsSLT-rikwRZIjeJ5P4JWyk_b2T30YA1G4akgdSRLYTWppbDieIf-uHUbtA9cAPnVWxWJXUPs_4heEk1pY0y4mynyJgvzJK-B_y0na5S1VbAaIpsMXbCHGRyvbcwKV2vJybAoRM9h0kotKqM9yzqZqv_4jdc9BEM97P5i8xlN3kTcMQAyXoRgttln6T0k6qfKB5KHoycYY_CqjlVB9mxNWri6ciPON4FqsmHiGuBwUVzHLGO1tdNN7ua8ONpczdfL4myxRP6ZgBAeTTC6POHd_uW-rksAMlQb_VTyb-YqJBAu5J-5tuHFiR1YKDlt6lD_CgKb6xU1HE00DpbJYs5uS3Q4sMyWKgk82kAsk_siyKEWHNpJFfUzS6vxtS1s_pUWjJalJ7RPpesb5FGH8jhsWU246veKSipIh031dfE8-zDpLxcuNeMuaqhHjiLrFJhN64pF2sCNLdiDYpAo910Z4k3XyrjhfOVFWLcUz-PvGtV_nW5J2nGw1caI8apEB8K7rE4RYRkkmPhNsapyM2xouwcypaEYKn-63KxK04uDx3Gexn5S9_UH2H3dmqpmTPN5vzzbcA1YCb307YOA7GpBgfQUEJLqG0dtcU9F8KTZHFhRvGJJisHKnEqcXB_lChvGhOn-dtseLWwPk0LcCiwSJL56fFvRpbYRTA7WPvfFn_dvMMPyjKLIpiihbd-mn4TphUsXQDAIKK1iKUK97VTl66dkcviZ5b0SqIXBIL4Pb8UsW9_BKUrd2hVL2RrPdwhBHNFKJGynNDyc7NNhhQxF5yn6C_Fi1unWNuqiMb9k5q3S4c9q4d-5pjwpFX1zsVSOn_MzsuRyPBDccom0dk3-cld-ezYUBdkNhBm7wNbPfeoaSG_mlmTnF7lEfZQuznk13St7i3WZhBGUQSLRwxJQd83Z08LITgleGBgO7hjjRzgvQ3aBEu3DE6MIpgD5OliKNKXbC7O6Iy03cD_-R0DHRCcP9tQ2q5gEJ3vaxeCBBQcJnmwtS-IgqjIigMMI8Tpzgt4wvew8g1UWJV7LagZN3c2aion-q-BOK_3texUsm7216RsCOIkG6QTq3-a1Q7pH_lwkrmV6v5C2roDFCQpte61v6LPX5yC53BW-tf_f-294ABLCoyRyoYPQr-dREv5Grg5IpctV0tS5I6YRZnLkn8EO5lzu-BsDiEsrAz1trRbhYbmGj9HoQsc2b3b5mASnvp_HV3nVKgSnFlnUasjCdek8RoCia4uVMjWXS8-lUI00DUeqc3yMmOBlGTP5RC7SPhVMrLCsB0-SsZo2MU&skey=cf0bb10b5602fdc3&v=v41",
+      "sha256": "c288aafb1f40bfe203939d6877e9315345cb43ade9494b01a686a9a6b6c99704",
+      "bytes": 120748,
+      "downloaded": "2026-12-29"
     }
   ]
 }

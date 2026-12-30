@@ -1,167 +1,397 @@
 <!doctype html>
-<html lang="en" data-theme="forest">
+<html lang="en" data-theme="blue" data-appearance="system">
   <head>
     <meta charset="utf-8">
+    <base href="../chrome/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-i18n="pageTitle">Google Scholar Citations</title>
-    <link rel="stylesheet" href="../chrome/popup.css">
+    <script src="startup.js"></script>
+    <title data-i18n="appName">Citation Tracker</title>
+    <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="popup.css">
   </head>
   <body>
     <header class="app-header">
-      <img class="logo" src="../chrome/icons/logo.svg" alt="">
-      <div class="title-block">
+      <div class="app-bar">
+        <svg class="logo" aria-hidden="true" width="24" height="24"><use href="icons/interface.svg#brand"></use></svg>
         <h1 data-i18n="appName">Citation Tracker</h1>
-        <p class="title-desc" data-i18n="tagline">Track citations. Discover impact.</p>
-      </div>
-      <div class="header-actions">
-        <button id="languageButton" class="icon-button language-button" type="button" data-i18n-title="switchLanguage" data-i18n-aria-label="switchLanguage" title="Switch to Chinese" aria-label="Switch to Chinese">中文</button>
-        <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh citations" data-i18n-aria-label="refreshLabel" title="Refresh" data-i18n-title="refresh"><span class="refresh-glyph"><svg class="ui-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#refresh"></use></svg></span></button>
-        <button id="toggleInputButton" class="icon-button primary-icon" type="button" aria-expanded="false" aria-controls="inputPanel" aria-label="Edit Scholar IDs" data-i18n-aria-label="editIdsLabel" title="Edit IDs" data-i18n-title="editIds"><svg class="ui-icon input-open-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#add"></use></svg><svg class="ui-icon input-close-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#close"></use></svg></button>
+        <button id="settingsBack" class="text-action" type="button" data-i18n-aria-label="back" hidden><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#back"></use></svg><span data-i18n="settings">Settings</span></button>
+        <div class="header-actions">
+          <button id="jumpTop" class="icon-button" type="button" hidden data-i18n-title="backToTop" data-i18n-aria-label="backToTop"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#up"></use></svg></button>
+          <button id="refreshButton" class="icon-button" type="button" data-i18n-aria-label="refreshLabel" data-i18n-title="refresh"><span id="syncTime"></span><svg class="ui-icon refresh-glyph" aria-hidden="true"><use href="icons/interface.svg#refresh"></use></svg></button>
+          <a id="workspaceLink" href="popup.html?workspace" target="_blank" rel="noopener" class="icon-button" data-i18n-title="openWorkspace" data-i18n-aria-label="openWorkspace"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#expand"></use></svg></a>
+          <button type="button" class="icon-button" id="themeButton" aria-controls="settings" aria-expanded="false" data-i18n-title="settings" data-i18n-aria-label="settings"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#settings"></use></svg></button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section id="inputPanel" class="input-panel" aria-label="Google Scholar IDs" data-i18n-aria-label="idsLabel" hidden>
-        <label for="ownScholarId" data-i18n="ownId">My Scholar ID</label>
-        <input id="ownScholarId" type="text" spellcheck="false" autocomplete="off" placeholder="Your Scholar user ID" data-i18n-placeholder="ownIdPlaceholder">
-        <p class="field-hint"><span data-i18n="fromUrl">From URL:</span> scholar.google.com/citations?user=<strong>DhtAFkwAAAAJ</strong>&hl=en</p>
-
-        <label for="scholarIds" data-i18n="otherIds">Other Scholar IDs</label>
-        <textarea id="scholarIds" rows="2" spellcheck="false" aria-label="Other Scholar user IDs" data-i18n-aria-label="otherIdsLabel" placeholder="Add others, separated by new lines or commas" data-i18n-placeholder="otherIdsPlaceholder"></textarea>
-
-        <div class="actions">
-          <button id="saveButton" type="button" data-i18n="save">Save</button>
-          <button id="cancelInputButton" class="secondary" type="button" data-i18n="cancel">Cancel</button>
-        </div>
-      </section>
-
-      <section class="metrics" aria-label="Citation update summary" data-i18n-aria-label="metricsLabel">
-        <div>
-          <span class="metric-label" data-i18n="myCitations">My citations</span>
-          <strong id="totalMetric" class="metric-composite"><span id="totalValue">--</span><span id="totalDelta" class="metric-delta"></span></strong>
-        </div>
-        <div>
-          <span class="metric-label" data-i18n="allProfilesDelta" title="Change in total citations across all added profiles since the previous successful refresh." data-i18n-title="allProfilesDeltaHint">This refresh</span>
-          <strong id="deltaMetric">--</strong>
-        </div>
-      </section>
-
-      <section class="monitor-summary" aria-label="Article monitoring summary" data-i18n-aria-label="monitorLabel">
-        <div>
-          <strong id="monitoredArticles">--</strong>
-          <span data-i18n="watchedLabel">papers watched</span>
-        </div>
-        <div>
-          <strong id="changedArticles">--</strong>
-          <span data-i18n="increasedLabel">papers increased</span>
-        </div>
-        <div>
-          <strong id="articleCitationGain">--</strong>
-          <span data-i18n="gainedLabel">citations gained</span>
-        </div>
-      </section>
-
-      <div class="view-tabs" role="tablist" aria-label="Citation tracker views" data-i18n-aria-label="viewsLabel">
-        <button id="profilesTab" class="view-tab active" type="button" role="tab" aria-selected="true" aria-controls="profilesView"><svg class="ui-icon tab-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#profiles"></use></svg><span data-i18n="profiles">Profiles</span></button>
-        <button id="insightsTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="insightsView"><svg class="ui-icon tab-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#insights"></use></svg><span data-i18n="insights">Insights</span></button>
-        <button id="papersTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="papersView"><svg class="ui-icon tab-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#papers"></use></svg><span data-i18n="papers">Papers</span></button>
-        <button id="activityTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="activityView"><svg class="ui-icon tab-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#activity"></use></svg><span data-i18n="activity">Activity</span></button>
+    <section id="accessNotice" role="status" hidden>
+      <div class="access-line">
+        <svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#shield"></use></svg>
+        <div><strong id="accessTitle"></strong><p id="accessDetail"></p></div>
+        <a id="verifyLink" class="text-action" target="_blank" rel="noopener noreferrer"><span id="verifyAction" data-i18n="openScholar">Open Scholar</span><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#out"></use></svg></a>
       </div>
+    </section>
 
-      <section id="activityView" class="view-panel" role="tabpanel" aria-labelledby="activityTab" hidden>
-        <div class="section-heading">
-          <div>
-            <h2 data-i18n="activityHeading">Citation activity</h2>
-            <p id="activityCaption" data-i18n="checkingArticles">Checking article-level changes...</p>
+    <main id="main">
+      <section id="loadIssue" class="empty-state error-state" role="alert" hidden>
+        <strong data-i18n="loadDataFailed">Unable to load saved data</strong>
+        <p data-i18n="reloadHint">If the problem persists, reload the extension.</p>
+        <button id="retryLoad" type="button" data-i18n="retryLoad">Try again</button>
+      </section>
+      <section id="settings" data-i18n-aria-label="settings" hidden>
+        <div id="settingsTabs" class="settings-tabs" role="tablist" data-i18n-aria-label="settings">
+          <button id="appearanceTab" type="button" role="tab" aria-controls="themePanel" aria-selected="true" data-i18n="appearance">Appearance</button>
+          <button id="accountsTab" type="button" role="tab" aria-controls="inputPanel" aria-selected="false" tabindex="-1" data-i18n="accounts">Profiles</button>
+          <button id="generalTab" type="button" role="tab" aria-controls="generalPanel" aria-selected="false" tabindex="-1" data-i18n="general">General</button>
+        </div>
+
+        <section id="themePanel" class="preferences" role="tabpanel" aria-labelledby="appearanceTab" hidden>
+          <div class="mode-picker" role="radiogroup" data-i18n-aria-label="appearance">
+            <label><input type="radio" name="appearance" data-appearance-option="" value="system"><span class="mode-preview" aria-hidden="true"><i></i><b></b></span><span data-i18n="appearanceSystem">System</span></label>
+            <label><input type="radio" name="appearance" data-appearance-option="" value="light"><span class="mode-preview" aria-hidden="true"><i></i><b></b></span><span data-i18n="appearanceLight">Light</span></label>
+            <label><input type="radio" name="appearance" data-appearance-option="" value="dark"><span class="mode-preview" aria-hidden="true"><i></i><b></b></span><span data-i18n="appearanceDark">Dark</span></label>
           </div>
-          <label class="filter-label" for="profileFilter">
-            <span data-i18n="profile">Profile</span>
-            <select id="profileFilter" aria-label="Filter citation activity by profile" data-i18n-aria-label="activityFilterLabel">
-              <option value="all" data-i18n="allProfiles">All profiles</option>
+          <div class="preference-row" role="radiogroup" aria-labelledby="accentLabel">
+            <strong id="accentLabel" data-i18n="accent">Accent color</strong>
+            <div class="swatches">
+              <label data-i18n-title="themeBlue"><input type="radio" name="accent" data-theme-option="" value="blue" data-i18n-aria-label="themeBlue"><span></span></label>
+              <label data-i18n-title="themeOcean"><input type="radio" name="accent" data-theme-option="" value="ocean" data-i18n-aria-label="themeOcean"><span></span></label>
+              <label data-i18n-title="themeForest"><input type="radio" name="accent" data-theme-option="" value="forest" data-i18n-aria-label="themeForest"><span></span></label>
+              <label data-i18n-title="themeViolet"><input type="radio" name="accent" data-theme-option="" value="violet" data-i18n-aria-label="themeViolet"><span></span></label>
+              <label data-i18n-title="themeRose"><input type="radio" name="accent" data-theme-option="" value="rose" data-i18n-aria-label="themeRose"><span></span></label>
+              <label data-i18n-title="themeGraphite"><input type="radio" name="accent" data-theme-option="" value="graphite" data-i18n-aria-label="themeGraphite"><span></span></label>
+            </div>
+          </div>
+          <div class="preference-row" role="radiogroup" aria-labelledby="densityLabel">
+            <strong id="densityLabel" data-i18n="density">Layout</strong>
+            <div class="segmented">
+              <label><input type="radio" name="density" data-density-option="" value="compact"><span data-i18n="compact">Compact</span></label>
+              <label><input type="radio" name="density" data-density-option="" value="relaxed"><span data-i18n="relaxed">Roomy</span></label>
+            </div>
+          </div>
+          <label class="preference-row" for="showAvatars">
+            <strong data-i18n="showAvatars">Show profile photos</strong>
+            <input type="checkbox" id="showAvatars" role="switch" checked>
+          </label>
+          <div class="preference-end">
+            <button class="text-action" id="resetAppearance" type="button"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#undo"></use></svg><span data-i18n="resetAppearance">Reset appearance</span></button>
+          </div>
+        </section>
+
+        <section id="inputPanel" class="input-panel" role="tabpanel" aria-labelledby="accountsTab" hidden>
+          <div class="editor-intro" id="editorIntro">
+            <h2 id="editorTitle" data-i18n="setupTitle">Add your Scholar profile</h2>
+            <p data-i18n="setupHint">Paste your public Scholar profile link. The first sync saves your papers and citation counts.</p>
+          </div>
+          <div class="editor-label">
+            <label for="ownScholarId" data-i18n="ownId">My Scholar profile</label>
+            <button type="button" class="text-action" id="restoreOwn" hidden data-i18n="restoreOwn">Keep current profile</button>
+            <a id="findProfile" class="text-action" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations"><span data-i18n="findProfile">Find profile</span><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#out"></use></svg></a>
+          </div>
+          <div id="ownProfileRow" class="editor-profile" hidden></div>
+          <input id="ownScholarId" type="text" spellcheck="false" autocomplete="off" aria-describedby="ownHint formError" data-i18n-placeholder="ownIdPlaceholder">
+          <p class="field-hint" id="ownHint">scholar.google.com/citations?user=<strong>Example12345</strong></p>
+          <div class="editor-label"><label for="scholarIds" id="otherLabel" data-i18n="otherIds">Other profiles (optional)</label><span id="draftCount" class="field-hint" aria-live="polite"></span></div>
+          <label class="paper-search" id="profileSearch" for="profileQuery" hidden>
+            <svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#search"></use></svg>
+            <input id="profileQuery" type="search" spellcheck="false" autocomplete="off" data-i18n-aria-label="findTracked" data-i18n-placeholder="findTracked">
+          </label>
+          <div id="trackedList"></div>
+          <p id="noTrackedMatch" class="field-hint" role="status" data-i18n="noTrackedMatch" hidden>No matching profiles</p>
+          <textarea id="scholarIds" rows="2" spellcheck="false" autocomplete="off" aria-describedby="formError" data-i18n-placeholder="otherIdsPlaceholder"></textarea>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="actions">
+            <button id="cancelInputButton" class="secondary" type="button" data-i18n="cancel">Cancel</button>
+            <button id="saveButton" type="button" data-i18n="saveAndSync">Save and sync</button>
+          </div>
+          <p class="privacy-hint"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#shield"></use></svg><span data-i18n="localHint">Stored in this browser.</span></p>
+        </section>
+
+        <section id="generalPanel" class="preferences" role="tabpanel" aria-labelledby="generalTab" hidden>
+          <label class="preference-row">
+            <strong data-i18n="language">Language</strong>
+            <select id="languageButton" aria-label="Language / 语言">
+              <option value="zh-CN" lang="zh-CN">简体中文</option>
+              <option value="en" lang="en">English</option>
             </select>
           </label>
-        </div>
-        <div id="activity" class="activity-list" aria-live="polite" aria-busy="true">
-          <div class="activity-skeleton" aria-hidden="true"></div>
-          <div class="activity-skeleton short" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <section id="insightsView" class="view-panel" role="tabpanel" aria-labelledby="insightsTab" hidden>
-        <div class="section-heading insights-heading">
-          <div><h2 data-i18n="insightsHeading">Impact insights</h2><p data-i18n="insightsDescription">Annual citations and research profile signals</p></div>
-          <label class="filter-label" for="insightsProfileFilter"><span data-i18n="profile">Profile</span><select id="insightsProfileFilter" aria-label="Select impact profile" data-i18n-aria-label="insightsFilterLabel"></select></label>
-        </div>
-        <div id="insights" class="insights" aria-live="polite"></div>
-      </section>
-
-      <section id="papersView" class="view-panel" role="tabpanel" aria-labelledby="papersTab" hidden>
-        <div class="section-heading paper-heading">
-          <div>
-            <h2 data-i18n="papersHeading">Scholar papers</h2>
-            <p id="papersCaption" data-i18n="loadingPapers">Loading saved paper citations...</p>
-          </div>
-        </div>
-
-        <div class="paper-controls" aria-label="Paper list controls" data-i18n-aria-label="paperControlsLabel">
-          <label class="paper-search" for="paperSearch">
-            <span data-i18n="filterPapers">Filter saved papers</span>
-            <input id="paperSearch" type="search" autocomplete="off" placeholder="Filter saved papers" data-i18n-placeholder="filterPapers">
+          <label class="preference-row">
+            <strong data-i18n="startView">Open on</strong>
+            <select id="startView">
+              <option value="profiles" data-i18n="overview">Overview</option>
+              <option value="insights" data-i18n="insights">Insights</option>
+              <option value="papers" data-i18n="papers">Papers</option>
+              <option value="activity" data-i18n="activity">Activity</option>
+            </select>
           </label>
-          <div class="paper-search-meta">
-            <span data-i18n="filterPapersHint">Filters papers already saved from tracked profiles</span>
-            <a id="scholarSearchLink" target="_blank" rel="noopener noreferrer" hidden data-i18n="scholarSearch">Search Scholar online</a>
+          <label class="preference-row">
+            <strong data-i18n="syncInterval">Auto sync</strong>
+            <select id="syncInterval">
+              <option value="30" data-i18n="everyHalfHour">Every 30 minutes</option>
+              <option value="60" data-i18n="everyHour">Hourly</option>
+              <option value="180" data-i18n="everyThreeHours">Every 3 hours</option>
+              <option value="360" data-i18n="everySixHours">Every 6 hours</option>
+              <option value="0" data-i18n="manualOnly">Manual only</option>
+            </select>
+          </label>
+          <label class="preference-row">
+            <strong data-i18n="toolbarBadge">Toolbar badge</strong>
+            <select id="toolbarBadge">
+              <option value="total" data-i18n="myCitations">My citations</option>
+              <option value="unread" data-i18n="unread">Unread</option>
+              <option value="off" data-i18n="hideBadge">Hidden</option>
+            </select>
+          </label>
+          <div class="sync-dates"><p id="summary"></p><p id="nextSync"></p></div>
+          <div class="preference-end">
+            <div class="footer-links">
+              <a href="https://jianchengpan.space/citation-tracker/" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#home"></use></svg><span data-i18n="homepage">Homepage</span></a>
+              <a href="https://github.com/jaychempan/citation-tracker" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#repository"></use></svg>GitHub</a>
+            </div>
+            <span id="version"></span>
           </div>
-          <div class="paper-selects">
-            <label for="paperProfileFilter">
-              <span data-i18n="profile">Profile</span>
-              <select id="paperProfileFilter">
-                <option value="all" data-i18n="allProfiles">All profiles</option>
-              </select>
+        </section>
+      </section>
+
+      <div class="dashboard" id="dashboard" hidden>
+        <div id="overview" class="overview">
+          <section class="summary-block" aria-label="Citation update summary" data-i18n-aria-label="metricsLabel">
+            <div class="metrics">
+              <div class="metric-main">
+                <div class="metric-identity">
+                  <span id="heroPortrait" hidden></span>
+                  <div class="metric-details">
+                    <span class="metric-label" id="totalLabel" data-i18n="myCitations">My citations</span>
+                    <strong id="totalMetric" class="metric-composite"><span id="totalValue">—</span><span id="totalDelta" class="metric-delta"></span></strong>
+                  </div>
+                </div>
+                <div class="net-change" id="netChange">
+                  <span data-i18n="allProfilesDelta" data-i18n-title="allProfilesDeltaHint">Net change</span>
+                  <strong id="deltaMetric">—</strong>
+                </div>
+              </div>
+              <button type="button" class="summary-chart" id="summaryChart" hidden>
+                <span class="summary-bars" id="summaryBars" aria-hidden="true"></span>
+                <span class="summary-years" id="summaryYears"></span>
+              </button>
+            </div>
+            <div class="monitor-summary" role="group" data-i18n-aria-label="monitorLabel">
+              <button type="button" id="watchedButton" data-i18n-title="seePapers">
+                <strong id="monitoredArticles">—</strong>
+                <span data-i18n="watchedLabel">Papers tracked</span>
+              </button>
+              <button type="button" id="changedButton" data-i18n-title="seeGains">
+                <strong id="changedArticles">—</strong>
+                <span data-i18n="increasedLabel">With gains</span>
+              </button>
+              <button type="button" id="gainsButton" data-i18n-title="seeLatest">
+                <strong id="articleCitationGain">—</strong>
+                <span data-i18n="gainedLabel">Citations gained</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div id="tabs" class="view-tabs" role="tablist" data-i18n-aria-label="viewsLabel">
+          <button id="profilesTab" class="view-tab active" type="button" role="tab" aria-selected="true" aria-controls="profilesView"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#overview"></use></svg><span data-i18n="overview">Overview</span></button>
+          <button id="insightsTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="insightsView" tabindex="-1"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#insights"></use></svg><span data-i18n="insights">Insights</span></button>
+          <button id="papersTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="papersView" tabindex="-1"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#papers"></use></svg><span data-i18n="papers">Papers</span></button>
+          <button id="activityTab" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="activityView" tabindex="-1"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#activity"></use></svg><span data-i18n="activity">Activity</span><span id="unreadCount" class="unread-count" hidden></span></button>
+        </div>
+
+        <section id="profilesView" class="view-panel" role="tabpanel" aria-labelledby="profilesTab">
+          <div id="syncIssue" class="profile-error" role="status" hidden></div>
+          <div id="recentActivity" class="recent-activity" hidden></div>
+          <div class="section-heading profile-heading">
+            <h2 id="profileHeading"><span data-i18n="profilesHeading">Tracked profiles</span> <span class="heading-count" id="profileCount"></span></h2>
+            <button class="text-action" id="manageButton" type="button"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#edit"></use></svg><span data-i18n="manage">Manage</span></button>
+          </div>
+          <div id="profiles" class="profiles"></div>
+        </section>
+
+        <section id="insightsView" class="view-panel" role="tabpanel" aria-labelledby="insightsTab" hidden>
+          <div class="section-heading insights-heading">
+            <h2 data-i18n="insightsHeading">Impact insights</h2>
+            <div class="segmented" id="chartMode" role="group" data-i18n-aria-label="insightsHeading">
+              <button type="button" id="showAnnual" aria-pressed="true" data-i18n="annualView">Annual</button>
+              <button type="button" id="showRadar" aria-pressed="false" data-i18n="radarView">Impact</button>
+            </div>
+            <div class="profile-select"><span id="insightsPortrait" aria-hidden="true"></span><select id="insightsProfileFilter" data-i18n-aria-label="insightsFilterLabel"></select></div>
+            <div id="compareSelector" class="profile-select" hidden><span id="comparePortrait" aria-hidden="true"></span><select id="compareProfileFilter" data-i18n-aria-label="compareWith"></select></div>
+            <button type="button" id="compareButton" class="text-action" aria-pressed="false" aria-controls="comparisonView" data-i18n-title="compareProfiles" data-i18n-aria-label="compareProfiles" hidden><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#compare"></use></svg><span data-i18n="compare">Compare</span></button>
+          </div>
+          <div id="insights" class="insights" data-chart="annual" aria-live="polite"></div>
+          <section id="comparisonView" aria-labelledby="comparisonTitle" hidden>
+            <div class="compare-title">
+              <h3 id="comparisonTitle" data-i18n="annualCitations">Annual citations</h3>
+              <div class="segmented" role="group" data-i18n-aria-label="compareScale" id="compareScale">
+                <button type="button" id="compareCounts" aria-pressed="true" data-i18n="compareCounts">Counts</button>
+                <button type="button" id="compareRelative" aria-pressed="false" data-i18n="compareRelative">Relative</button>
+              </div>
+            </div>
+            <div id="comparisonPlot"></div>
+            <div id="comparisonMetrics"></div>
+          </section>
+        </section>
+
+        <section id="papersView" class="view-panel" role="tabpanel" aria-labelledby="papersTab" hidden>
+          <div class="section-heading">
+            <h2 data-i18n="papersHeading">Scholar papers</h2>
+            <button class="text-action export-button" type="button" id="exportPapers" data-i18n-title="exportPapers"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg><span data-i18n="exportCsv">Export CSV</span></button>
+          </div>
+          <div class="paper-controls" role="group" data-i18n-aria-label="paperControlsLabel">
+            <label class="paper-search" for="paperSearch">
+              <svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#search"></use></svg>
+              <input id="paperSearch" type="search" autocomplete="off" aria-keyshortcuts="/" data-i18n-aria-label="filterPapers" data-i18n-placeholder="filterPapers">
+              <kbd aria-hidden="true">/</kbd>
             </label>
-            <label for="paperSort">
-              <span data-i18n="sort">Sort</span>
-              <select id="paperSort">
+            <div class="filters">
+              <div class="profile-select"><span id="paperPortrait" aria-hidden="true"></span><select id="paperProfileFilter" data-i18n-aria-label="paperProfileLabel"><option value="all" data-i18n="allProfiles">All profiles</option></select></div>
+              <select id="paperSort" data-i18n-aria-label="sort">
                 <option value="citations" data-i18n="sortCitations">Most cited</option>
                 <option value="year" data-i18n="sortYear">Newest year</option>
                 <option value="change" data-i18n="sortChange">Latest gain</option>
                 <option value="title" data-i18n="sortTitle">Title A-Z</option>
               </select>
-            </label>
+              <button type="button" id="favoritesOnly" class="toggle-filter" aria-pressed="false" data-i18n-title="favoritesOnly" data-i18n-aria-label="favoritesOnly"><svg class="ui-icon star" aria-hidden="true"><use href="icons/interface.svg#star"></use></svg><span id="favoriteCount">0</span></button>
+              <button type="button" id="gainedOnly" class="toggle-filter" aria-pressed="false" data-i18n-title="gainedOnly" data-i18n-aria-label="gainedOnly"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#trend"></use></svg></button>
+            </div>
           </div>
-        </div>
-
-        <div id="papers" class="paper-list" aria-live="polite" aria-busy="true">
-          <div class="paper-skeleton" aria-hidden="true"></div>
-          <div class="paper-skeleton short" aria-hidden="true"></div>
-        </div>
-        <button id="loadMorePapers" class="secondary paper-load-more" type="button" hidden>Show 20 more</button>
-      </section>
-
-      <section id="profilesView" class="view-panel" role="tabpanel" aria-labelledby="profilesTab">
-        <div class="section-heading profile-heading">
-          <div>
-            <h2 data-i18n="profilesHeading">Tracked profiles</h2>
-            <p data-i18n="profilesDescription">Profile metrics and article coverage</p>
+          <div class="list-meta">
+            <p id="papersCaption" aria-live="polite" data-i18n="loadingPapers">Loading saved papers…</p>
+            <button type="button" id="clearPapers" class="text-action" hidden data-i18n="resetFilters">Clear filters</button>
+            <a id="scholarSearchLink" target="_blank" rel="noopener noreferrer" hidden data-i18n="scholarSearch">Search Scholar online</a>
           </div>
-        </div>
-        <div id="profiles" class="profiles"></div>
-      </section>
+          <div id="papers" class="paper-list" aria-busy="true"></div>
+          <button id="loadMorePapers" class="secondary paper-load-more" type="button" hidden>Show 20 more</button>
+        </section>
+
+        <section id="activityView" class="view-panel" role="tabpanel" aria-labelledby="activityTab" hidden>
+          <div class="section-heading">
+            <h2 data-i18n="activityHeading">Citation activity</h2>
+            <button class="text-action" type="button" id="markRead" hidden data-i18n-title="readScope"></button>
+            <button class="text-action export-button" type="button" id="exportActivity" data-i18n-title="exportActivity"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#download"></use></svg><span data-i18n="exportCsv">Export CSV</span></button>
+          </div>
+          <div class="paper-scope" id="paperScope" hidden>
+            <button id="backToPapers" class="text-action" type="button"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#right"></use></svg><span data-i18n="backToPapers">Back to papers</span></button>
+            <strong id="scopeTitle"></strong>
+            <button id="clearPaperScope" type="button" class="icon-button" data-i18n-title="clearPaperScope" data-i18n-aria-label="clearPaperScope"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#close"></use></svg></button>
+          </div>
+          <div class="filters activity-filters">
+            <div class="profile-select"><span id="activityPortrait" aria-hidden="true"></span><select id="profileFilter" data-i18n-aria-label="activityFilterLabel"><option value="all" data-i18n="allProfiles">All profiles</option></select></div>
+            <select id="activityRange" data-i18n-aria-label="rangeLabel">
+              <option value="all" data-i18n="allHistory">All history</option>
+              <option value="unread" data-i18n="unread">Unread</option>
+              <option value="latest" data-i18n="latestCheck">Latest check</option>
+              <option value="7" data-i18n="week">Last 7 days</option>
+              <option value="30" data-i18n="month">Last 30 days</option>
+            </select>
+            <button type="button" id="activityFavorites" class="toggle-filter" aria-pressed="false" data-i18n-title="favoriteActivity" data-i18n-aria-label="favoriteActivity"><svg class="ui-icon star" aria-hidden="true"><use href="icons/interface.svg#star"></use></svg></button>
+            <button type="button" id="clearActivity" class="icon-button" hidden data-i18n-title="resetFilters" data-i18n-aria-label="resetFilters"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#close"></use></svg></button>
+          </div>
+          <section class="daily" id="dailyActivity" hidden data-i18n-aria-label="dailyGains">
+            <div class="daily-bars" id="dailyBars"></div>
+            <div class="daily-legend">
+              <span id="dayReadout" aria-live="polite"></span>
+              <button type="button" id="allDays" class="text-action" data-i18n="allDays" hidden>Show all days</button>
+            </div>
+          </section>
+          <div class="activity-summary" id="activitySummary" hidden>
+            <div class="activity-totals" id="activityTotals"></div>
+            <div class="segmented" role="group" id="activityGrouping" data-i18n-aria-label="groupLabel">
+              <button id="byTime" type="button" data-i18n="byTime" aria-pressed="true">Timeline</button>
+              <button id="byPaper" type="button" data-i18n="byPaper" aria-pressed="false">By paper</button>
+            </div>
+          </div>
+          <p id="activityCaption" class="list-meta" aria-live="polite" data-i18n="checkingArticles">Checking article-level changes…</p>
+          <div id="activity" class="activity-list" aria-busy="true"></div>
+        </section>
+      </div>
     </main>
 
-    <footer class="app-footer">
-      <div class="footer-links">
-        <a href="https://jaychempan.github.io/citation-tracker" target="_blank" rel="noopener" title="Homepage" aria-label="Homepage" data-i18n-title="homepage" data-i18n-aria-label="homepage"><svg class="ui-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#home"></use></svg></a>
-        <a href="https://github.com/jaychempan/citation-tracker" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="ui-icon" aria-hidden="true"><use href="../chrome/icons/interface.svg#repository"></use></svg></a>
+    <footer class="app-footer" id="appFooter">
+      <div class="footer-bar">
+        <div id="feedback" hidden>
+          <span id="feedbackMessage" role="status"></span>
+          <button id="undoButton" class="text-action" type="button" aria-keyshortcuts="Control+Z Meta+Z" hidden><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#undo"></use></svg><span data-i18n="undo">Undo</span></button>
+        </div>
+        <p id="status" role="status"></p>
       </div>
-      <label class="theme-control" for="themeSelect"><span data-i18n="theme">Theme</span><select id="themeSelect" aria-label="Choose a theme" data-i18n-aria-label="themeLabel"><option value="forest" data-i18n="themeForest">Forest</option><option value="graphite" data-i18n="themeGraphite">Graphite</option></select></label>
-      <p id="summary" class="footer-time" data-i18n="loading">Loading...</p>
-      <p id="status" role="status"></p>
     </footer>
 
-    <script src="popup-preview.js"></script>
-    <script src="../chrome/i18n.js"></script>
-    <script src="../chrome/paper-utils.js"></script>
-    <script src="../chrome/popup.js"></script>
+    <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="dialog-heading">
+        <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
+        <button type="button" class="icon-button" id="settingsClose" data-i18n-title="close" data-i18n-aria-label="close"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#close"></use></svg></button>
+      </div>
+    </dialog>
+
+    <dialog id="avatarDialog" aria-labelledby="avatarTitle" aria-describedby="avatarName">
+      <div class="dialog-heading">
+        <h2 id="avatarTitle" data-i18n="avatarTitle">Profile photo</h2>
+        <button type="button" id="avatarClose" class="icon-button" data-i18n-title="close" data-i18n-aria-label="close"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#close"></use></svg></button>
+      </div>
+      <div class="avatar-stage">
+        <div id="avatarPreview" aria-hidden="true"></div>
+        <div id="avatarCrop" hidden>
+          <canvas id="cropCanvas" width="320" height="320" tabindex="0" role="img" data-i18n-aria-label="avatarCropHint"></canvas>
+          <div class="crop-tools">
+            <button id="cropMinus" class="icon-button" type="button" data-i18n-title="avatarSmaller" data-i18n-aria-label="avatarSmaller"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#minus"></use></svg></button>
+            <input type="range" id="cropScale" min="100" max="400" step="5" value="100" data-i18n-aria-label="avatarZoom">
+            <button id="cropPlus" class="icon-button" type="button" data-i18n-title="avatarLarger" data-i18n-aria-label="avatarLarger"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#add"></use></svg></button>
+            <button id="cropRotate" class="icon-button" type="button" data-i18n-title="avatarRotate" data-i18n-aria-label="avatarRotate"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#rotate"></use></svg></button>
+            <button id="cropReset" class="icon-button" type="button" data-i18n-title="avatarReset" data-i18n-aria-label="avatarReset"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#center"></use></svg></button>
+          </div>
+        </div>
+        <strong id="avatarName"></strong>
+        <p id="avatarCaption" aria-live="polite"></p>
+      </div>
+      <div class="avatar-sources" role="group" aria-labelledby="avatarTitle">
+        <button type="button" id="avatarAuto" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#brand"></use></svg>Scholar</button>
+        <button type="button" id="avatarMonogram" aria-pressed="false"><span id="initialsSample" aria-hidden="true"></span><span data-i18n="avatarInitials">Initials</span></button>
+        <button type="button" id="avatarPick" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="icons/interface.svg#image"></use></svg><span id="avatarPickLabel" data-i18n="avatarChoose">Choose file</span></button>
+      </div>
+      <div class="monogram-tools" id="monogramTools" hidden>
+        <input type="text" id="avatarText" data-i18n-aria-label="avatarText" aria-describedby="avatarCaption" autocomplete="off" spellcheck="false" maxlength="4">
+        <div id="avatarColors" class="swatches" role="radiogroup" data-i18n-aria-label="avatarColor">
+          <label><input type="radio" name="avatarColor" data-avatar-color="" value="auto" checked><span data-i18n="avatarDefaultColor">Auto</span></label>
+          <label data-i18n-title="themeBlue"><input type="radio" name="avatarColor" data-avatar-color="" value="blue" data-i18n-aria-label="themeBlue"><span></span></label>
+          <label data-i18n-title="themeOcean"><input type="radio" name="avatarColor" data-avatar-color="" value="ocean" data-i18n-aria-label="themeOcean"><span></span></label>
+          <label data-i18n-title="themeForest"><input type="radio" name="avatarColor" data-avatar-color="" value="forest" data-i18n-aria-label="themeForest"><span></span></label>
+          <label data-i18n-title="themeViolet"><input type="radio" name="avatarColor" data-avatar-color="" value="violet" data-i18n-aria-label="themeViolet"><span></span></label>
+          <label data-i18n-title="themeRose"><input type="radio" name="avatarColor" data-avatar-color="" value="rose" data-i18n-aria-label="themeRose"><span></span></label>
+          <label data-i18n-title="themeGraphite"><input type="radio" name="avatarColor" data-avatar-color="" value="graphite" data-i18n-aria-label="themeGraphite"><span></span></label>
+        </div>
+      </div>
+      <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" hidden>
+      <p id="avatarHint" data-i18n="avatarHint">Drop or paste an image. It stays in this browser.</p>
+      <p id="avatarError" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="avatarCancel" data-i18n="cancel">Cancel</button>
+        <button type="button" id="avatarSave" data-i18n="avatarSave">Save photo</button>
+      </div>
+    </dialog>
+
+    <dialog id="copyDialog" aria-labelledby="copyHeading" aria-describedby="copyHint">
+      <h2 id="copyHeading" data-i18n="copyManually">Select and copy this reference</h2>
+      <textarea id="referenceText" readonly rows="5" aria-labelledby="copyHeading"></textarea>
+      <p id="copyHint" data-i18n="copyHint">Use Ctrl+C or ⌘C to copy the selected text.</p>
+      <form method="dialog" class="actions"><button type="submit" data-i18n="close">Close</button></form>
+    </dialog>
+    <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmDescription">
+      <h2 id="confirmTitle" data-i18n="confirmTitle">Remove profiles?</h2>
+      <p id="confirmDescription"></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="confirmCancel" autofocus data-i18n="cancel">Cancel</button>
+        <button type="button" class="danger" id="confirmRemove" data-i18n="confirmRemove">Remove</button>
+      </div>
+    </dialog>
+    <script src="../tests/popup-preview.js"></script>
+    <script src="i18n.js"></script>
+    <script src="scholar-config.js"></script>
+    <script src="paper-utils.js"></script>
+    <script src="portrait.js"></script>
+    <script src="comparison.js"></script>
+    <script src="popup.js"></script>
   </body>
 </html>

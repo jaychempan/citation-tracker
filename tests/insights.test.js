@@ -10,6 +10,29 @@ function byClass(root, className) {
   return findElements(root, element => element.className.split(/\s+/).includes(className));
 }
 
+test('overview hover previews an exact year, opens the corresponding annual column and clears obsolete data', async () => {
+  const { document, context, state } = await loadPopup({ browserLanguage: 'zh-CN' });
+  const get = id => document.getElementById(id);
+  const me = state.citationProfiles[0];
+  me.citationHistory = [{ year: 2023, citations: 0 }, { year: 2025, citations: 1200 }, { year: 2026, citations: 45 }];
+  context.renderState(state);
+  const bars = get('summaryBars');
+  await bars.children[0].dispatch('pointerenter');
+  assert.match(get('summaryYears').textContent, /2023 · 0/);
+  await bars.children[2].dispatch('pointerenter');
+  assert.match(get('summaryYears').textContent, /2026\* · 45/);
+  await bars.dispatch('pointerleave');
+  assert.match(get('summaryYears').textContent, /2023–2026/);
+  await bars.children[1].dispatch('pointerenter');
+  await get('summaryChart').dispatch('click');
+  assert.match(byClass(get('insights'), 'annual-readout')[0].textContent, /2025.*1,200/);
+  me.citationHistory = [];
+  context.renderState(state);
+  assert.equal(get('summaryChart').hidden, true);
+  assert.equal(get('summaryYears').textContent, '');
+  assert.equal(get('summaryBars').childElementCount, 0);
+});
+
 test('annual chart compares completed years and marks the current year in both languages', async () => {
   for (const [browserLanguage, expected] of [['zh-CN', '2025 年同比 +1%'], ['en', '2025: +1% YoY']]) {
     const { document, context, state } = await loadPopup({ browserLanguage });
@@ -91,7 +114,8 @@ test('explains the synced-paper denominator and preserves open help when switchi
   assert.equal(help.children[0].tagName, 'summary');
   help.open = true;
   await help.dispatch('toggle');
-  await document.getElementById('languageButton').dispatch('click');
+  document.getElementById('languageButton').value = 'zh-CN';
+  await document.getElementById('languageButton').dispatch('change');
   help = byClass(document.getElementById('insights'), 'radar-help')[0];
   assert.equal(help.open, true);
   assert.match(help.textContent, /已同步的 4 篇论文中，4 篇至少被引 1 次/);
